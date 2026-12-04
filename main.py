@@ -178,7 +178,8 @@ def rank(snapshot):
 
 
 def main():
-    in_dir, out_dir = "/input", "/output"
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
         names = sorted(f for f in os.listdir(in_dir) if f.endswith(".in"))
     except OSError:
